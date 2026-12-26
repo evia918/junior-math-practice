@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國中數學練習</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181f);--ink:light-dark(#14181f,#f2f3f5);--line:light-dark(#c9cdd4,#434b59);--yel:light-dark(#ffd21f,#5b4800);--blue:light-dark(#0a56b8,#7db4ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header,main{padding:clamp(28px,5vw,60px) max(5vw,16px)}header{background:var(--yel)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:0 0 10px;font-weight:800}h2{font-size:26px;margin:0 0 8px;font-weight:800}p{margin:0;max-width:40em}
+a{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:4px 24px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+a b{font-size:24px;color:var(--blue)}a strong{font-size:20px}a span{grid-column:2}a:hover strong{text-decoration:underline}
+:focus-visible{outline:3px solid #c8141b;outline-offset:2px}section{margin-bottom:40px}
+</style>
+</head>
+<body>
+<header><h1>國中數學練習</h1><p>先看圖解，再分關練習。編號的讀法：<span style="white-space:nowrap">81-4-2</span> 是八年級上學期，第 4 章第 2 節。</p></header>
+<main id="list"></main>
+<script>
+// 新增單元：在 units 加一筆，並建立同名資料夾。編號前兩碼＝年級＋學期（1 上、2 下）
+const units=[
+  {id:'81-4-2',name:'配方法與公式解',note:'拼方塊圖解、找錯題、22 題分關練習、閉卷檢核'},
+];
+const term=c=>`${{7:'七',8:'八',9:'九'}[c[0]]}年級${c[1]=='1'?'上':'下'}學期`;
+const groups={};units.forEach(u=>(groups['t'+u.id.slice(0,2)]??=[]).push(u));
+document.getElementById('list').innerHTML=Object.keys(groups).sort().map(k=>`<section><h2>${term(k.slice(1))}</h2>${groups[k].map(u=>`<a href="${u.id}/"><b>${u.id}</b><strong>${u.name}</strong><span>${u.note}</span></a>`).join('')}</section>`).join('');
+</script>
+</body></html>

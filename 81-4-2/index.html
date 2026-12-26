@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>81-4-2 配方法與公式解</title>
+<meta name="claude:search" content="國二數學 4-2 配方法與公式解的互動補強網頁。用拼積木底板的圖解理解配方，拖動滑桿看方程式何時有兩根、重根或無解，再做找錯題、分關練習與閉卷檢核。黃底藍紅積木風格。又稱一元二次方程式練習、判別式練習。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181f);--ink:light-dark(#14181f,#f2f3f5);--soft:light-dark(#f1f2f4,#222833);--line:light-dark(#c9cdd4,#434b59);
+--yel:light-dark(#ffd21f,#5b4800);--blue:light-dark(#0a56b8,#7db4ff);--red:light-dark(#c8141b,#ff8b8b);--ok:light-dark(#0b7a3b,#6fdc9b);--btn:#0a56b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.yel{background:var(--yel)}.soft{background:var(--soft)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.25;margin:0 0 10px;font-weight:800}
+h3{font-size:20px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:40em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;overflow-x:auto;padding:0 max(3vw,8px)}
+nav a{flex:none;color:var(--bg);text-decoration:none;padding:12px;font-size:15px;font-weight:500}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px}
+button{background:var(--btn);color:#fff;border:0;padding:8px 16px;font-weight:500;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--btn)}
+.sl{position:relative;padding-top:42px;margin:0 18px 18px}.sl input{display:block;margin:0;min-height:30px}
+.sl output{position:absolute;top:2px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;border-radius:8px;padding:2px 10px;white-space:nowrap;line-height:1.6}
+.sl output::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.tk{position:relative;height:22px;font-size:14px}.tk span{position:absolute;transform:translateX(-50%)}.cc{color:var(--red)}
+.un{font-weight:800;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.eq{font-size:clamp(19px,3vw,24px);font-weight:500;margin:6px 0}
+svg{width:100%;height:auto;display:block;max-width:440px;margin:auto}svg text{fill:var(--ink);font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 3px}.fr>span:first-child{border-bottom:2px solid;padding:0 4px 2px}.fr>span:last-child{padding:2px 4px 0}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.3;margin:0 2px}.rt>svg{width:12px;height:auto;margin:0;max-width:none;flex:none}.rt>span{border-top:2px solid;padding:0 3px}
+sup{line-height:0;font-size:.7em}
+ol.st{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.st li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+ol.st small{display:block;font-size:15px}
+.bug button{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-top:8px;font-size:18px}
+.bug button.hit{border:3px solid var(--red)}.bug button.no{opacity:.5}
+.bugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px}
+.lv{margin-top:36px}.lv>p{margin-bottom:0}
+.q{border-top:1px solid var(--line);padding:20px 0}
+.ln{margin:10px 0;font-size:18px}
+.ln input{width:66px;text-align:center;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin:3px;padding:2px 4px}
+.ln select{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:4px 8px}
+.ln .g{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.ln .b{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,var(--bg))}
+.msg{margin-top:10px;font-weight:500}.msg.ok{color:var(--ok)}.msg.bad{color:var(--red)}
+.box{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:10px}.soft .box{background:var(--bg)}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;min-height:36px;font-size:18px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map div{background:var(--bg);border-radius:10px;padding:14px;text-align:center}.map b{display:block;font-size:20px;color:var(--blue)}
+</style>
+</head>
+<body>
+<nav aria-label="單元"><a href="../">所有單元</a><a href="#build">拼方塊</a><a href="#lines">四行寫法</a><a href="#ends">三種結局</a><a href="#formula">公式解</a><a href="#letters">找字母</a><a href="#bugs">找錯</a><a href="#practice">練習</a><a href="#final">檢核</a></nav>
+
+<section class="band yel" id="build"><div class="in two">
+<div><p class="un">81-4-2 配方法與公式解</p><h1>配方，就是把缺角的正方形補滿</h1>
+<p>x² 是一塊正方形底板，旁邊接上一條長方形。把長方形剪成兩半、貼到兩邊，右下角一定會缺一塊。</p>
+<label for="b">拖動拉桿，改變 x 的係數</label><div class="sl"><output id="bv" for="b"></output><input type="range" id="b" min="2" max="12" step="2" value="6"><div class="tk" id="btk" aria-hidden="true"></div></div>
+<div class="row"><button id="next">下一步</button><button id="back" class="alt">重來</button></div>
+<div aria-live="polite"><p class="eq" id="beq"></p><p id="btx"></p></div></div>
+<svg id="area" viewBox="0 0 415 330" role="img" aria-label="面積拼圖：x 平方、兩個長方形與缺角"></svg>
+</div></section>
+
+<section class="band" id="lines"><div class="in two">
+<div><h2>四行寫法：一行只做一件事</h2>
+<p>以 2x² − 8x − 6 = 0 為例。省掉第一行，最容易忘記常數項也要除。</p>
+<p><b>檢查方法：</b>除完以後，先數一數有幾項。原本三項，除完三項都要變。</p></div>
+<ol class="st" id="four"></ol>
+</div></section>
+
+<section class="band soft" id="ends"><div class="in two">
+<div><h2>開根號前先停一下，看右邊</h2>
+<p>任何數的平方都不會是負的。所以右邊的正負，直接決定有幾個解。</p>
+<label for="c">方程式是 x² + 4x + <b class="cc">c</b> = 0。拖動拉桿，改變 <b class="cc">c</b> 的值</label><div class="sl"><output id="cv" for="c"></output><input type="range" id="c" min="-5" max="9" value="1"><div class="tk" id="ctk" aria-hidden="true"></div></div>
+<div aria-live="polite"><p class="eq" id="c0"></p><small>c 移到右邊，兩邊同補 4（4 的一半是 2，2² = 4）</small><p class="eq" id="ceq"></p><h3 id="ck"></h3><p id="ct"></p></div></div>
+<svg id="nl" viewBox="0 0 400 220" role="img" aria-label="數線上兩個解的位置"></svg>
+</div></section>
+
+<section class="band" id="formula"><div class="in two">
+<div><h2>公式解：先算根號裡面，再決定要不要往下</h2>
+<p>根號裡的 b² − 4ac 叫判別式。它就是上一段「右邊」的正負。算出負數就寫「無解」，後面不用算。</p>
+<p>抄 a、b、c 時連同符號一起抄。方程式要先整理成「= 0」。有分數，先同乘分母。</p>
+<p class="eq" id="fm"></p></div>
+<ol class="st" id="fex"></ol>
+</div></section>
+
+<section class="band yel" id="letters"><div class="in">
+<h2>題目有字母時，先翻譯再計算</h2>
+<div class="map"><div><b>b² − 4ac &gt; 0</b>相異兩根</div><div><b>b² − 4ac = 0</b>重根（兩根相等）</div><div><b>b² − 4ac &lt; 0</b>無解</div><div><b>b² − 4ac ≥ 0</b>有解</div></div>
+<div class="two"><div><h3>「可配方化成」：展開後左右對照</h3>
+<p>x² − 6x + m = 0 可配方化成 (x − n)² = 4，求 m、n。</p><p>把後面那式展開，4 也搬回左邊，兩式就能逐項比對。右邊的 4 不能丟掉。</p></div>
+<ol class="st" id="cmp"></ol></div></div></section>
+
+<section class="band" id="bugs"><div class="in"><h2>覆盤：哪一行開始錯？</h2><p>每題只有一手下錯。點出第一個錯的那一行，並說出該怎麼改。</p><div class="bugs" id="bg"></div></div></section>
+
+<section class="band soft" id="practice"><div class="in"><h2>分關練習</h2>
+<p>先在紙上寫，再把每一行填進來。分數寫成 3/2，負數寫成 -3。按過「檢查」才會開放看解答。</p>
+<p><b id="score"></b></p><div id="qs"></div>
+<div class="row"><button class="alt" id="clr">清除全部作答</button><span id="clm" role="status"></span></div></div></section>
+
+<section class="band" id="final"><div class="in"><h2>閉卷檢核</h2>
+<p>不看上面、不問 AI，計時 20 分鐘，全部寫在紙上。寫完再打開答案。6 題對 5 題，而且能說出每一行在做什麼，就算過關。</p><div id="fin"></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // 分數
+const R=a=>`<span class="rt"><svg viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14L3 12L7 23L12 1" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span>${a}</span></span>`;                          // 根號
+const X='x<sup>2</sup>',S='<sup>2</sup>';
+const li=a=>a.map(([m,t])=>`<li><span class="eq">${m}</span><small>${t}</small></li>`).join('');
+
+/* 拉桿：目前值的標籤跟著握把走，下方列刻度（握把寬約 16px） */
+const pos=(e,v)=>`calc(8px + (100% - 16px) * ${(v-e.min)/(e.max-e.min)})`,mn=v=>v<0?'−'+-v:v;
+const ticks=(i,o)=>{const e=$(i);let g='';for(let v=+e.min;v<=+e.max;v+=+e.step||1)g+=`<span style="left:${pos(e,v)}">${mn(v)}</span>`;$(o).innerHTML=g};
+const tip=(i,o,m)=>{$(o).textContent=m;$(o).style.left=pos($(i),+$(i).value)};
+ticks('b','btk');ticks('c','ctk');
+
+/* 1. 面積拼圖：step 0 原圖、1 切半、2 補角 */
+let step=0;
+const area=()=>{
+  const b=+$('b').value,h=b/2,u=15,s=160,o=34;let g='';
+  const r=(x,y,w,ht,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${f}" stroke="var(--ink)" stroke-width="2" ${extra}/>`;
+  const t=(x,y,m,c='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="19" ${c}>${m}</text>`,w='style="fill:#fff"';
+  g+=r(o,o,s,s,'#0a56b8')+t(o+80,o+87,'x²',w);
+  if(step==0){for(let i=0;i<2;i++)g+=r(o+s+i*h*u,o,h*u,s,'#c8141b');g+=t(o+s+h*u,o-10,b)+t(o+s+b*u+16,o+87,'x')}
+  else{
+    g+=r(o+s,o,h*u,s,'#c8141b')+r(o,o+s,s,h*u,'#c8141b')+t(o+s+h*u/2,o-10,h)+t(o+s+h*u+16,o+87,'x')+t(o-16,o+s+h*u/2+7,h)+t(o+80,o+s+h*u+22,'x');   // 寬標在短邊，長標 x
+    if(step==1)g+=r(o+s,o+s,h*u,h*u,'none','stroke-dasharray="6 5"')+t(o+s+h*u/2,o+s+h*u/2+7,'?');
+    else for(let i=0;i<h;i++)for(let j=0;j<h;j++)g+=`<rect x="${o+s+i*u}" y="${o+s+j*u}" width="${u}" height="${u}" fill="#ffd21f" stroke="#14181f"/><circle cx="${o+s+i*u+u/2}" cy="${o+s+j*u+u/2}" r="4" fill="#e0ae00" stroke="#14181f" stroke-width=".7"/>`;
+  }
+  $('area').innerHTML=g;tip('b','bv','係數 '+b);
+  $('beq').innerHTML=[`${X} + ${b}x`,`${X} + ${h}x + ${h}x`,`${X} + ${b}x + ${h*h} = (x + ${h})${S}`][step];
+  $('btx').textContent=[`紅色長方形的寬是 ${b}，長是 x。`,`${b} 的一半是 ${h}，兩邊各貼一條。缺角的邊長是 ${h}。`,`缺角要補 ${h} × ${h} = ${h*h} 顆。括號裡放一半（${h}），補上去的是一半的平方（${h*h}）。`][step];
+  $('next').disabled=step==2;
+};
+$('b').oninput=area;$('next').onclick=()=>{step=Math.min(2,step+1);area()};$('back').onclick=()=>{step=0;area()};
+
+/* 2. 固定範例 */
+$('four').innerHTML=li([[`${X} − 4x − 3 = 0`,'第一行：每一項都除以 2，−6 也要除'],[`${X} − 4x + 4 = 3 + 4`,'第二行：常數移到右邊，兩邊同補「一半的平方」'],[`(x − 2)${S} = 7`,'第三行：先算出右邊，圈起來看正負'],[`x = 2 ± ${R(7)}`,'第四行：右邊是正的，才開根號，記得 ±']]);
+$('fm').innerHTML='x = '+F(`−b ± ${R(`b${S} − 4ac`)}`,'2a');
+$('fex').innerHTML=li([[`3${X} − 5x + 1 = 0`,'範例'],['a = 3，b = −5，c = 1','第一行：連符號一起抄'],[`(−5)${S} − 4 × 3 × 1 = 13`,'第二行：負數代入要加括號。13 > 0，有相異兩根'],['x = '+F(`5 ± ${R(13)}`,6),'第三行：−b 是 −(−5) = 5，分母是 2a = 6']]);
+$('cmp').innerHTML=li([[`${X} − 2n x + (n${S} − 4) = 0`,'(x − n)² = 4 展開並整理成 = 0'],[`${X} − 6x + m = 0`,'題目給的式子'],['2n = 6，所以 n = 3','比 x 項'],[`m = n${S} − 4 = 5`,'比常數項']]);
+
+/* 3. 三種結局：(x+2)²=4−c */
+const ends=()=>{
+  const c=+$('c').value,r=4-c,px=x=>200+(x+2)*50;let g='';
+  g+='<line x1="10" x2="390" y1="150" y2="150" stroke="var(--ink)" stroke-width="3"/>';
+  for(let i=-5;i<=1;i++)g+=`<line x1="${px(i)}" x2="${px(i)}" y1="143" y2="157" stroke="var(--ink)" stroke-width="2"/><text x="${px(i)}" y="182" text-anchor="middle" font-size="16">${i<0?'−'+-i:i}</text>`;
+  const dot=x=>`<circle cx="${px(x)}" cy="150" r="13" fill="#c8141b" stroke="var(--ink)" stroke-width="2"/>`;
+  const T=(x,y,m,z=16,c='ink')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" style="fill:var(--${c})">${m}</text>`;
+  if(r>=0){
+    const q=Math.sqrt(r),int=Number.isInteger(q),lab=x=>T(px(x),126,`x ${int?'=':'≈'} ${mn(int?x:+x.toFixed(2))}`,16,'red');   // 紅點＝x 的解
+    if(r){const d=int?q:'√'+r;g+=`<path d="M200 92V150" stroke="var(--ink)" stroke-dasharray="4 4"/><path d="M${px(-2-q)} 100H${px(-2+q)}" stroke="#0a56b8" stroke-width="5"/>`+T(px(-2-q/2),88,d,16,'blue')+T(px(-2+q/2),88,d,16,'blue')+dot(-2-q)+dot(-2+q)+lab(-2-q)+lab(-2+q)}
+    else g+=dot(-2)+lab(-2);
+    g+=T(200,40,r?'紅點是 x 的兩個解，離 −2 一樣遠':'紅點是 x 的解，兩個解疊在一起',18)}
+  else g+=T(200,80,'沒有紅點：找不到符合的 x',20);
+  $('nl').innerHTML=g;const C=`<b class="cc">${c<0?`(${mn(c)})`:c}</b>`;tip('c','cv','c = '+mn(c));$('c0').innerHTML=`${X} + 4x + ${C} = 0`;
+  $('ceq').innerHTML=`(x + 2)${S} = 4 − ${C} = <span style="color:var(--blue)">${mn(r)}</span>`;
+  $('ck').textContent=r>0?'相異兩根':r?'無解':'重根';
+  $('ct').innerHTML=r>0?`x = −2 ± ${Number.isInteger(Math.sqrt(r))?Math.sqrt(r):r==8?R(8)+' = −2 ± 2'+R(2):R(r)}`:r?`右邊是 ${mn(r)}，平方不可能是負的。負號不能自己拿掉再開根號。`:'x = −2，只有一個值。';
+};
+$('c').oninput=ends;
+
+/* 4. 找錯題：w 為第一個錯誤行 */
+const bugs=[
+ [`2${X} − 4x − 3 = 0`,[`${X} − 2x + 1 = 3 + 1`,`(x − 1)${S} = 4`,'x = 1 ± 2'],0,`常數 −3 也要除以 2。先寫 ${X} − 2x − 3/2 = 0，右邊才會是 3/2 + 1 = 5/2。`],
+ [`${X} + 4x + 9 = 0`,[`${X} + 4x + 4 = −9 + 4`,`(x + 2)${S} = −5`,`x + 2 = ± ${R(5)}`],2,'右邊是 −5，負號不能消失。看到負數就寫「無解」。'],
+ [`${X} − 6x − 7 = 0`,[`${X} − 6x + 9 = 7 + 9`,`(x − 3)${S} = 16`,'x − 3 = ± 4','x = 6 ± 4'],3,'移過去的是括號裡的 3，不是原式的 6。x = 3 ± 4，也就是 7 或 −1。'],
+ [`${X} − 6x + m = 0 可化成 (x − n)${S} = 5，求 m`,['n = 3',`${X} − 6x + 9 = 0`,'m = 9'],1,`丟掉了右邊的 5。(x − 3)${S} = 5 展開整理是 ${X} − 6x + 4 = 0，所以 m = 4。`],
+ [`α = −1 + ${R(5)}，求 α${S}`,[`α${S} = (−1 + ${R(5)})${S}`,`= (−1)${S} + (${R(5)})${S}`,'= 1 + 5 = 6'],1,`和的平方有三項，中間還有 2 × (−1) × ${R(5)}。答案是 6 − 2${R(5)}。`]];
+$('bg').innerHTML=bugs.map((q,i)=>`<div class="bug"><h3>${q[0]}</h3>${q[1].map((l,j)=>`<button data-i="${i}" data-j="${j}">${l}</button>`).join('')}<div class="msg" role="status"></div></div>`).join('');
+$('bg').onclick=e=>{const t=e.target.closest('button');if(!t)return;const q=bugs[t.dataset.i],ok=+t.dataset.j==q[2],m=t.parentNode.querySelector('.msg');
+  t.classList.add(ok?'hit':'no');m.className='msg '+(ok?'ok':'bad');m.innerHTML=ok?'找到了。'+q[3]:'這一行沒有錯在這裡，或不是最早的錯。再往前後看。'};
+
+/* 5. 練習：rows 內 {n} 為輸入格，{k} 為解的情形；root=[p,q,r] 表示 (p±√q)/r，等值即可 */
+const neg='右邊是負的，負號不見了。',div='常數項也要一起除。',sq='這格要放「一半的平方」，不是一半。',hf='括號裡放「一半」，不是整個係數。';
+const LV=[
+['第一關：補缺角','括號裡放一半，補上去的是一半的平方。',[
+ {q:`${X} + 10x + ▢ = (x + ▢)${S}`,r:['補 {0}，括號裡 {1}'],a:['25','5'],d:{0:{5:sq,100:'先取一半再平方。'},1:{10:hf}},h:'10 的一半是多少？',s:'一半是 5，5² = 25。'},
+ {q:`${X} − 14x + ▢ = (x − ▢)${S}`,r:['補 {0}，括號裡 {1}'],a:['49','7'],d:{0:{7:sq,'-49':'平方後是正的。'},1:{14:hf}},h:'補上去的數一定是正的。',s:'一半是 7，7² = 49。'},
+ {q:`${X} + 5x + ▢ = (x + ▢)${S}`,r:['補 {0}，括號裡 {1}'],a:['25/4','5/2'],d:{0:{'25/2':'分母也要平方。','5/2':sq},1:{5:hf}},h:'5 的一半寫成分數 5/2。',s:'一半是 5/2，平方是 25/4，分子分母都要平方。'},
+ {q:`${X} − ${F(3,2)}x + ▢ = (x − ▢)${S}`,r:['補 {0}，括號裡 {1}'],a:['9/16','3/4'],d:{0:{'9/4':'3/2 還沒取一半就平方了。'},1:{'3/2':hf}},h:'分數取一半：分母乘 2。',s:'3/2 的一半是 3/4，平方是 9/16。'}]],
+['第二關：先寫除完的那一行','每一項都除，寫完再補。',[
+ {q:`2${X} + 8x − 10 = 0`,r:[`除完：${X} + {0} x + ({1}) = 0`,`(x + {2})${S} = {3}`,'大的解 {4}，小的解 {5}'],a:['4','-5','2','9','1','-5'],d:{1:{'-10':div},3:{14:div},4:{5:'3 要再減 2。'}},h:'三項都除以 2，再把 −5 移到右邊。',s:`${X} + 4x − 5 = 0，(x + 2)² = 5 + 4 = 9，x + 2 = ±3，x = 1 或 −5。`},
+ {q:`3${X} − 12x + 6 = 0`,r:[`除完：${X} − {0} x + ({1}) = 0`,`(x − {2})${S} = {3}`,`x = {4} ± ${R('{5}')}`],a:['4','2','2','2','2','2'],d:{1:{6:div},3:{'-2':'常數項是 6 還是 2？',10:'常數項除了嗎？移項變號了嗎？'}},h:'+2 移到右邊變 −2，再補 4。',s:`${X} − 4x + 2 = 0，(x − 2)² = −2 + 4 = 2，x = 2 ± √2。`},
+ {q:`2${X} − 6x + 1 = 0`,r:[`除完：${X} − {0} x + {1} = 0`,`(x − {2})${S} = {3}`,`x = ${F(`{4} ± ${R('{5}')}`,'{6}')}`],a:['3','1/2','3/2','7/4','3','7','2'],root:[4,5,6],d:{1:{1:div},3:{'5/4':div}},h:'右邊是 −1/2 + 9/4，先通分成 4。',s:`(x − 3/2)² = −2/4 + 9/4 = 7/4，x = (3 ± √7) / 2。`},
+ {q:`−${X} + 6x + 3 = 0`,r:[`同乘 −1：${X} − {0} x + ({1}) = 0`,`(x − {2})${S} = {3}`,`x = {4} ± {5} ${R('{6}')}`],a:['6','-3','3','12','3','2','3'],d:{1:{3:'每一項都要變號，常數項也是。'},3:{6:'常數項的符號變了嗎？'}},h:'√12 可以化簡。',s:`${X} − 6x − 3 = 0，(x − 3)² = 3 + 9 = 12，√12 = 2√3，x = 3 ± 2√3。`}]],
+['第三關：看右邊判斷結局','先寫出右邊的數，負號要留著。',[
+ {q:`${X} + 2x + 6 = 0`,r:[`(x + 1)${S} = {0}`,'解的情形 {k}'],a:['-5'],k:'無解',d:{0:{5:neg}},h:'−6 + 1 是多少？',s:'右邊 = −6 + 1 = −5 < 0，無解。'},
+ {q:`${X} − 10x + 25 = 0`,r:[`(x − 5)${S} = {0}`,'解的情形 {k}'],a:['0'],k:'重根',d:{},h:'−25 + 25。',s:'右邊是 0，重根，x = 5。'},
+ {q:`4${X} + 4x + 5 = 0`,r:[`除完：${X} + x + {0} = 0`,`(x + ${F(1,2)})${S} = {1}`,'解的情形 {k}'],a:['5/4','-1'],k:'無解',d:{0:{5:div},1:{1:neg}},h:'常數項變成 5/4。',s:'右邊 = −5/4 + 1/4 = −1 < 0，無解。'},
+ {q:`9${X} − 12x + 4 = 0`,r:[`b${S} − 4ac = {0}`,'解的情形 {k}'],a:['0'],k:'重根',d:{0:{'-288':'(−12)² 是正的 144。'}},h:'(−12)² − 4 × 9 × 4。',s:'144 − 144 = 0，重根，x = 12/18 = 2/3。'}]],
+['第四關：公式解','抄 a、b、c，算判別式，再代公式。',[
+ {q:`${X} − 5x + 3 = 0`,r:['a = {0}，b = {1}，c = {2}',`b${S} − 4ac = {3}`,`x = ${F(`{4} ± ${R('{5}')}`,'{6}')}`],a:['1','-5','3','13','5','13','2'],root:[4,5,6],d:{1:{5:'b 要連負號一起抄。'},3:{'-37':'(−5)² 是正的 25。'},4:{'-5':'−b = −(−5)。'}},h:'25 − 12。',s:'25 − 12 = 13，x = (5 ± √13) / 2。'},
+ {q:`2${X} + 3x − 1 = 0`,r:['a = {0}，b = {1}，c = {2}',`b${S} − 4ac = {3}`,`x = ${F(`{4} ± ${R('{5}')}`,'{6}')}`],a:['2','3','-1','17','-3','17','4'],root:[4,5,6],d:{2:{1:'c 要連負號一起抄。'},3:{1:'−4 × 2 × (−1) 是 +8。'},6:{2:'分母是 2a = 4。'}},h:'c 是負的，−4ac 會變正。',s:'9 + 8 = 17，x = (−3 ± √17) / 4。'},
+ {q:`3${X} − 4x − 2 = 0`,r:[`b${S} − 4ac = {0}`,`x = ${F(`{1} ± ${R('{2}')}`,'{3}')}`],a:['40','2','10','3'],root:[1,2,3],d:{0:{'-8':'c 是 −2，−4ac 是 +24。'}},h:'√40 = 2√10，最後可以約分。寫 (4 ± √40)/6 也算對。',s:'16 + 24 = 40，x = (4 ± 2√10) / 6 = (2 ± √10) / 3。'},
+ {q:`${F(1,2)}${X} − x + ${F(3,4)} = 0`,r:[`同乘 4：{0} ${X} − {1} x + {2} = 0`,`b${S} − 4ac = {3}`,'解的情形 {k}'],a:['2','4','3','-8'],k:'無解',d:{1:{1:'每一項都要乘 4，中間的 x 也要。'},3:{8:'負號不見了。'}},h:'16 − 24。',s:`2${X} − 4x + 3 = 0，16 − 24 = −8 < 0，無解。`}]],
+['第五關：找字母','先翻譯題目的關鍵字，最後回頭看它問的是什麼。',[
+ {q:`${X} − 10x + m = 0 可配方化成 (x − n)${S} = 6，求 n、m。`,r:['n = {0}，m = {1}'],a:['5','19'],d:{0:{'-5':'括號裡已經有減號了。'},1:{25:'右邊的 6 沒有用到。',31:'6 搬到左邊要變號。'}},h:'展開後常數項是 n² − 6。',s:'2n = 10，n = 5；m = 25 − 6 = 19。'},
+ {q:`${X} + kx + 9 = 0 有重根，求 k。`,r:[`條件：k${S} − 36 = {0}`,'大的 k {1}，小的 k {2}'],a:['0','6','-6'],d:{},h:'重根代表判別式等於 0。',s:'k² = 36，k = ±6，兩個都要寫。'},
+ {q:`${X} − 6x + a = 0 無解，a 的最小整數值是多少？`,r:['a > {0}','最小整數 {1}'],a:['9','10'],d:{1:{9:'a = 9 時判別式是 0，會有重根。'}},h:'無解：36 − 4a < 0。',s:'36 < 4a，a > 9，最小整數是 10。'},
+ {q:`2${X} + px + q = 0 的解是 x = ${F(`5 ± ${R(33)}`,4)}，求 p、q。`,r:['p = {0}，q = {1}'],a:['-5','-1'],d:{0:{5:'−p = 5。'},1:{1:'25 − 8q = 33，q 是負的。'}},h:'和公式解一格一格對照：−p 對 5，p² − 8q 對 33。',s:'p = −5；25 − 8q = 33，q = −1。'},
+ {q:`(x − 3)${S} = 5 的兩根為 a、b，且 a > b，求 2a + b。`,r:[`2a + b = {0} + ${R('{1}')}`],a:['9','5'],d:{0:{3:'那是 a，題目問的是 2a + b。'}},h:'a 是取 + 的那個，b 是取 − 的那個。',s:'a = 3 + √5，b = 3 − √5，2a + b = 6 + 2√5 + 3 − √5 = 9 + √5。'}]],
+['第六關：拼大底板','畫圖來解，不急著列式。',[
+ {q:`用 9 片邊長 ${R(7)} 的正方形、12 片長 ${R(7)} 寬 1 的長方形，再加幾片邊長 1 的小正方形，拼成一個大正方形。`,r:['大正方形每邊排 {0} 片大塊，長方形往兩邊各加 {1} 排','小正方形要 {2} 片',`周長 = {3} ${R(7)} + {4}`],a:['3','2','4','12','8'],d:{2:{2:'缺角是正方形，要 2 × 2。'}},h:'9 片大塊排成 3 × 3。12 片長方形平分給兩邊，每邊 6 片，每排 3 片。',s:'每邊長 3√7 + 2，缺角 2 × 2 = 4 片，周長 4(3√7 + 2) = 12√7 + 8。'}]]];
+let sv={};try{sv=JSON.parse((localStorage.getItem('81-4-2')??localStorage.getItem('m42'))||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('81-4-2',JSON.stringify(sv))}catch(e){}};
+const num=s=>{const m=s.trim().replace(/[−－–]/g,'-').replace(/[＋+\s]/g,'').replace('／','/').match(/^(-?\d+(?:\.\d+)?)(?:\/(-?\d+))?$/);return m&&m[2]!=='0'?m[1]/(m[2]||1):NaN};
+const same=(a,b)=>Math.abs(a-b)<1e-9;
+const Q={};
+$('qs').innerHTML=LV.map((l,i)=>`<div class="lv"><h3>${l[0]}</h3><p>${l[1]}</p>${l[2].map((q,j)=>{const id=`q${i}-${j}`;Q[id]=q;
+  const f=q.r.map(t=>`<div class="ln">${t.replace(/\{(\w)\}/g,(m,n)=>n=='k'?`<select id="${id}-k" aria-label="解的情形"><option value="">請選</option><option>相異兩根</option><option>重根</option><option>無解</option></select>`:`<input id="${id}-${n}" aria-label="第 ${+n+1} 格" autocomplete="off">`)}</div>`).join('');
+  return `<div class="q" id="${id}"><div class="eq">${q.q}</div>${f}<div class="row"><button data-a="c">檢查</button><button class="alt" data-a="h">提示</button><button class="alt" data-a="s" disabled>看解答</button></div><div class="msg" role="status"></div><div class="box" hidden></div></div>`}).join('')}</div>`).join('');
+const score=()=>{$('score').textContent=`已答對 ${Object.keys(Q).filter(k=>sv[k]?.ok).length} / ${Object.keys(Q).length} 題`};
+const els=id=>[...$(id).querySelectorAll('input,select')];
+const restore=()=>{for(const id in Q){const s=sv[id]||{};els(id).forEach(e=>{e.value=s.v?.[e.id]??'';e.className=''});$(id).querySelector('[data-a=s]').disabled=!s.t;const m=$(id).querySelector('.msg');m.textContent=s.ok?'這題已完成。':'';m.className='msg ok';$(id).querySelector('.box').hidden=true}score()};
+$('qs').oninput=e=>{const id=e.target.closest('.q').id;e.target.className='';(sv[id]??={}).v??={};sv[id].v[e.target.id]=e.target.value;save()};
+$('qs').onclick=e=>{
+  const t=e.target.closest('button');if(!t)return;const id=t.closest('.q').id,q=Q[id],m=$(id).querySelector('.msg'),box=$(id).querySelector('.box');
+  if(t.dataset.a!='c'){box.hidden=false;box.innerHTML=(t.dataset.a=='h'?'提示：'+q.h:'解答：'+q.s);return}
+  const v=q.a.map((_,i)=>num($(`${id}-${i}`).value)),good=q.a.map((a,i)=>same(v[i],num(a)));
+  if(q.root){const[p,r,d]=q.root,A=q.a.map(num),ok=v[d]>0&&same(v[p]/v[d],A[p]/A[d])&&same(v[r]/v[d]**2,A[r]/A[d]**2);if(ok)good[p]=good[r]=good[d]=true}   // 約分前後都算對
+  let tip='';good.forEach((g,i)=>{$(`${id}-${i}`).className=g?'g':'b';if(!g&&!tip)for(const k in q.d[i]||{})if(same(num(k),v[i]))tip=q.d[i][k]});
+  let all=good.every(Boolean);if(q.k){const k=$(id+'-k'),g=k.value==q.k;k.className=g?'g':'b';all=all&&g}
+  const s=sv[id]??={};s.t=1;if(all)s.ok=1;save();score();$(id).querySelector('[data-a=s]').disabled=false;
+  m.className='msg '+(all?'ok':'bad');m.textContent=all?'全部正確。用自己的話說一次每行在做什麼。':tip||'從第一個紅格開始重算。'};
+$('clr').onclick=()=>{if($('clr').dataset.sure){sv={};save();restore();delete $('clr').dataset.sure;$('clr').textContent='清除全部作答';$('clm').textContent='已清除。'}else{$('clr').dataset.sure=1;$('clr').textContent='再按一次確定清除'}};
+
+/* 6. 閉卷檢核 */
+$('fin').innerHTML=[
+ [`解 ${X} − 8x + 5 = 0`,`(x − 4)² = −5 + 16 = 11，x = 4 ± ${R(11)}`],
+ [`解 2${X} + 6x − 3 = 0`,`除完是 ${X} + 3x − 3/2 = 0，(x + 3/2)² = 15/4，x = ${F(`−3 ± ${R(15)}`,2)}`],
+ [`解 3${X} − 2x + 2 = 0`,'判別式 4 − 24 = −20 < 0，無解'],
+ [`${X} + 6x + m = 0 可配方化成 (x + n)${S} = 2，求 m + n`,'n = 3，m = 9 − 2 = 7，m + n = 10'],
+ [`${X} − ax + 16 = 0 有重根，求 a`,'a² − 64 = 0，a = ±8'],
+ [`${X} + 8x + k = 0 有相異兩根，k 的最大整數值是多少？`,'64 − 4k > 0，k < 16，最大整數是 15']
+].map(([q,a],i)=>`<details><summary>${i+1}. ${q}</summary><div class="box">${a}</div></details>`).join('');
+area();ends();restore();
+}
+</script>
+</body></html>

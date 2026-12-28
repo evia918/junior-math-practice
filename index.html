@@ -23,6 +23,7 @@ a b{font-size:24px;color:var(--blue)}a strong{font-size:20px}a span{grid-column:
 // 新增單元：在 units 加一筆，並建立同名資料夾。編號前兩碼＝年級＋學期（1 上、2 下）
 const units=[
   {id:'81-4-2',name:'配方法與公式解',note:'拼方塊圖解、找錯題、22 題分關練習、閉卷檢核'},
+  {id:'81-4-3',name:'應用問題：讀題與列式',note:'讀題四步、找等號、五種題型圖解、23 題分關練習、閉卷檢核'},
 ];
 const term=c=>`${{7:'七',8:'八',9:'九'}[c[0]]}年級${c[1]=='1'?'上':'下'}學期`;
 const groups={};units.forEach(u=>(groups['t'+u.id.slice(0,2)]??=[]).push(u));
